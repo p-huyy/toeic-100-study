@@ -58,6 +58,9 @@
     const resultCopy = victory.querySelector('p');
     if (resultCopy) resultCopy.textContent = resultCopy.textContent.replace(' Quá cháy 🔥', '');
 
+    const icon = document.querySelector('link[rel="icon"]');
+    if (icon) source.head.append(source.importNode(icon, true));
+
     const html = document.importNode(source.documentElement, true);
     document.replaceChild(html, document.documentElement);
     const quiz = document.createElement('script');
