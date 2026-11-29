@@ -9,7 +9,7 @@
   try {
     const [response, theme] = await Promise.all([
       fetch('content/part' + part + '.html', { credentials: 'same-origin' }),
-      fetch('study.css', { credentials: 'same-origin' })
+      fetch('study.css', { credentials: 'same-origin' }).catch(() => null)
     ]);
     if (!response.ok) throw new Error('Unable to load the question bank');
     const source = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -24,7 +24,7 @@
     const program = oldScript.textContent.replace(
       keyStatement,
       'var KEY=' + JSON.stringify(progress.stateKey(baseKey, round)) + ';'
-    ).replace('Chính xác! +1 câu 🔥', 'Chính xác').replace('Sai rồi! Đáp án đúng: ', 'Chưa đúng. Đáp án: ');
+    ).replace('Chính xác! +1 câu 🔥', 'Chính xác!');
     oldScript.remove();
 
     const link = source.createElement('a');
@@ -33,40 +33,30 @@
     link.textContent = '← Quay về chọn Part';
     victory.insertBefore(link, restart);
 
-    source.body.classList.add('quiz-page');
-    const meta = source.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = '#f6f4ee';
-    const nav = source.querySelector('.site-header');
-    if (nav) {
-      nav.innerHTML = '<div class="site-top"><a class="site-brand" href="index.html">' +
-        '<span class="brand-mark" aria-hidden="true">T</span>TOEIC 100</a>' +
-        '<div class="site-right"><span class="site-edition">Part ' + part + '</span>' +
-        '<a class="site-back" href="index.html">← Chọn Part</a></div></div>';
-    }
-    for (const block of source.querySelectorAll('.main > .header, .main > .hero')) block.remove();
-    for (const tag of source.querySelectorAll('.parttag')) tag.textContent = 'READING / PART ' + part;
-    for (const label of source.querySelectorAll('.media-hint, .image-tile .caption')) {
-      label.textContent = label.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '');
-    }
-    for (const label of source.querySelectorAll('.qsub')) label.textContent = 'Chọn một đáp án';
-    const rule = source.querySelector('.challenge-footer span');
-    if (rule) rule.textContent = 'Trả lời sai sẽ quay về câu đầu của Part.';
-    source.getElementById('restart').textContent = 'Làm lại Part';
-    restart.textContent = 'Làm lại Part này';
-    const total = source.querySelectorAll('article.question').length;
-    const overline = source.createElement('p');
-    overline.className = 'eyebrow';
-    overline.textContent = 'PART ' + part + '  /  KẾT QUẢ';
-    victory.querySelector('.victory-emoji')?.replaceWith(overline);
-    victory.querySelector('h2').textContent = 'Phá đảo ' + total + '/' + total;
-    victory.querySelector('p:not(.eyebrow)').textContent = 'Bạn đã trả lời đúng ' + total + ' câu liên tiếp.';
-    const footer = source.querySelector('.footer');
-    if (footer) footer.textContent = 'TOEIC 100  /  BIG STEP TOEIC 1';
-
     const style = source.createElement('style');
-    style.textContent = theme.ok ? await theme.text() :
-      '.victory-home{display:block;margin:12px auto;padding:14px;background:#235641;color:#fff;font-weight:700}';
+    style.textContent = [
+      'a.victory-home{display:flex;align-items:center;justify-content:center;max-width:365px;min-height:56px;margin:22px auto 0;padding:14px 18px;border-radius:13px;background:#5348c4;color:#fff;text-decoration:none;font-size:17px;font-weight:900;line-height:1.35;box-shadow:0 9px 22px rgba(83,72,196,.22)}',
+      'a.victory-home:hover{background:#4338aa}',
+      'a.victory-home:focus-visible{outline:3px solid #b1a8ff;outline-offset:4px}',
+      '.victory #victoryRestart{background:#f0edff;color:#5145bb;font-size:13px;box-shadow:none}'
+    ].join('\n');
     source.head.append(style);
+
+    if (theme?.ok) {
+      const visual = source.createElement('style');
+      visual.textContent = await theme.text();
+      source.head.append(visual);
+    }
+    for (const item of source.querySelectorAll('.hero-kicker, .challenge-footer span, .stamp, .media-hint, .image-tile .caption')) {
+      item.textContent = item.textContent.trimStart().replace(/^[^\p{L}\p{N}]+/u, '');
+    }
+    const check = victory.querySelector('.victory-emoji');
+    if (check) {
+      check.textContent = '✓';
+      check.setAttribute('aria-hidden', 'true');
+    }
+    const resultCopy = victory.querySelector('p');
+    if (resultCopy) resultCopy.textContent = resultCopy.textContent.replace(' Quá cháy 🔥', '');
 
     const html = document.importNode(source.documentElement, true);
     document.replaceChild(html, document.documentElement);
