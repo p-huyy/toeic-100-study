@@ -7,11 +7,11 @@ Website tĩnh để ôn 100 câu, chia thành 3 phần.
 - `part6.html`: Part 6, câu 141–152 (12 câu).
 - `part7.html`: Part 7, câu 153–200 (48 câu).
 
-Các trang Part giữ nguyên câu hỏi, đáp án, hình minh họa, giải thích và luật chơi từ file HTML nguồn. Hình được nhúng trực tiếp trong HTML, không cần thư mục assets.
+Các trang Part nạp đề gốc từ thư mục `content/`. Chép cả thư mục này và hai file JavaScript khi triển khai. Các trang Part giữ nguyên câu hỏi, đáp án, hình minh họa, giải thích và luật chơi từ file HTML nguồn. Hình được nhúng trực tiếp trong HTML, không cần thư mục assets.
 
 ## Deploy trên Render
 
-1. Đưa toàn bộ 4 file HTML lên thư mục gốc của một GitHub repository.
+1. Đưa toàn bộ file và thư mục của dự án lên một GitHub repository, giữ nguyên cấu trúc.
 2. Trên Render, chọn **New → Static Site** và kết nối repository đó.
 3. Branch: `main`.
 4. Build Command: để trống.
