@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: toeic-100-study
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
