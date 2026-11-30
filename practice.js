@@ -3,7 +3,9 @@
   const part = document.documentElement.dataset.part;
   if (!/^[567]$/.test(part)) return;
   const progress = window.ToeicProgress;
-  const round = progress.currentRound();
+  const mode = progress.currentMode();
+  const home = progress.modeUrl('index.html', mode);
+  const round = progress.currentRound(mode);
   const baseKey = 'toeic100_vuotai_part' + part + '_v1';
 
   try {
@@ -21,15 +23,47 @@
       throw new Error('Unexpected practice page structure');
     }
 
-    const program = oldScript.textContent.replace(
+    let program = oldScript.textContent.replace(
       keyStatement,
-      'var KEY=' + JSON.stringify(progress.stateKey(baseKey, round)) + ';'
+      'var KEY=' + JSON.stringify(progress.stateKey(baseKey, round, mode)) + ';'
     ).replace('Chính xác! +1 câu 🔥', 'Chính xác!');
+    if (mode === 'continue') {
+      const edits = [
+        ['finishes:0};', 'finishes:0,wrong:0};'],
+        ["state.finishes=Number.isInteger(stored.finishes)?Math.max(0,stored.finishes):0;", "state.finishes=Number.isInteger(stored.finishes)?Math.max(0,stored.finishes):0;state.wrong=Number.isInteger(stored.wrong)?Math.min(state.index,Math.max(0,stored.wrong)):0;"],
+        ["$('streak').textContent=index;", "$('streak').textContent=index-state.wrong;"],
+        ["$('best').textContent=Math.max(index,state.best);", "$('best').textContent=state.wrong;"],
+        ["$('victory').hidden=!done;", "$('victory').hidden=!done;if(done){$('victory').querySelector('p').textContent='Đúng '+(TOTAL-state.wrong)+'/'+TOTAL+' câu · Sai '+state.wrong+' câu.';}"],
+        [/:'Thử thách sẽ khởi động lại từ câu \d+\.';/, ":'Xem đáp án và lời giải, rồi bấm để tiếp tục.';"],
+        ["ok?'Câu tiếp →':'Làm lại ↻'", "state.index===TOTAL-1?'Xem kết quả →':'Câu tiếp →'"],
+        ["function goNext(){if(!locked)return;", "function goNext(){if(!locked)return;if(toast.classList.contains('wrong'))state.wrong++;"],
+        [/^    if\(!ok\)\{state\.index=0;persist\(\)\}.*\n/m, ""],
+        ["action=ok?goNext:fail;", "action=goNext;"],
+        ["    else {timeout=setTimeout(function(){timeout=null;fail()},3000)}", ""],
+        ["if(action){var isWrong=toast.classList.contains('wrong');cancelNext();if(locked){if(isWrong)fail();else goNext();}}", "if(action){cancelNext();goNext();}"],
+        ["cancelNext();state.index=0;persist();render(true);", "cancelNext();state.index=0;state.wrong=0;persist();render(true);"],
+        ["bỏ chuỗi đúng hiện tại", "bỏ tiến độ Part này"]
+      ];
+      for (const [from, to] of edits) {
+        if (typeof from === 'string' ? !program.includes(from) : !from.test(program)) {
+          throw new Error('Unexpected quiz logic');
+        }
+        program = program.replace(from, to);
+      }
+      victory.querySelector('h2').textContent = 'Hoàn thành Part ' + part + '!';
+      victory.querySelector('p').textContent = '';
+      source.getElementById('streak').nextElementSibling.textContent = 'Câu đúng';
+      source.getElementById('best').nextElementSibling.textContent = 'Câu sai';
+      source.querySelector('.challenge-footer span').textContent = 'Sai thì xem đáp án đúng và lời giải, rồi bấm Câu tiếp.';
+      source.querySelector('.site-part-badge').textContent = 'PART ' + part + ' · LUYỆN TIẾP';
+    }
     oldScript.remove();
+
+    for (const back of source.querySelectorAll('a[href="index.html"]')) back.href = home;
 
     const link = source.createElement('a');
     link.className = 'victory-home';
-    link.href = 'index.html';
+    link.href = home;
     link.textContent = '← Quay về chọn Part';
     victory.insertBefore(link, restart);
 
@@ -69,10 +103,10 @@
 
     // Do not resume an old round left in a tab after a full reset elsewhere.
     function syncRound() {
-      if (progress.currentRound() !== round) window.location.reload();
+      if (progress.currentRound(mode) !== round) window.location.reload();
     }
     window.addEventListener('storage', function (event) {
-      if (event.key === progress.roundKey || event.key === null) syncRound();
+      if (event.key === progress.roundKeyFor(mode) || event.key === null) syncRound();
     });
     window.addEventListener('pageshow', function (event) {
       if (event.persisted) syncRound();

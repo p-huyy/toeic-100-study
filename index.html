@@ -24,6 +24,9 @@ main{max-width:980px;margin:auto;padding:28px 22px 50px}.hero{position:relative;
 .replay-panel{margin-top:18px;display:flex;gap:16px;justify-content:space-between;align-items:center;padding:18px 20px;border:1px solid #b2dfca;border-radius:18px;background:#effcf6;color:#174e36}.replay-panel[hidden]{display:none}.replay-panel strong{display:block;font-size:17px}.replay-panel small{display:block;margin-top:2px;color:#416451}.replay-button{min-height:46px;white-space:nowrap;border:0;border-radius:11px;padding:11px 16px;background:#096447;color:#fff;font:800 14px/1.4 system-ui;cursor:pointer}.replay-button:hover{background:#074e38}
 .replay-message{font-size:13px;margin:12px 2px 0;color:#384363}.replay-message:empty{display:none}
 @media(max-width:540px){.replay-panel{align-items:stretch;flex-direction:column}.replay-button{width:100%}}
+.mode-picker{border:0;padding:0;margin:0;min-width:0}.mode-picker legend{font-weight:800;padding:0 2px;margin-bottom:8px}
+.mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mode-choice{position:relative;cursor:pointer}.mode-choice input{position:absolute;opacity:0}.mode-copy{display:block;height:100%;padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}.mode-copy strong{display:block;font-size:14px}.mode-copy small{display:block;color:var(--muted);font-size:12px}.mode-choice input:checked+.mode-copy{background:var(--pale);border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}.mode-choice input:focus-visible+.mode-copy{outline:3px solid #7869ef;outline-offset:3px}
+@media(max-width:420px){.mode-copy{padding:10px}.mode-copy strong{font-size:13px}.mode-copy small{font-size:11px}}
 </style>
 <link rel="stylesheet" href="study.css">
 <link rel="icon" type="image/svg+xml" href="toeic-icon.svg">
@@ -33,18 +36,22 @@ main{max-width:980px;margin:auto;padding:28px 22px 50px}.hero{position:relative;
 <main>
 <section class="hero"><div class="kicker">ÔN TẬP TOEIC</div><h1>Chọn phần muốn<br>luyện hôm nay.</h1><p>100 câu trong BIG STEP TOEIC 1, được chia thành 3 phần riêng. Mỗi lần chỉ làm một câu để tập trung và ghi nhớ tốt hơn.</p></section>
 <section class="summary" aria-label="Tổng quan bộ đề"><div class="summary-card"><strong>100</strong><span>Câu hỏi gốc</span></div><div class="summary-card"><strong>3</strong><span>Phần luyện tập</span></div><div class="summary-card"><strong>282–305</strong><span>Trang sách</span></div></section>
+<fieldset class="mode-picker"><legend>Chọn chế độ luyện</legend><div class="mode-options">
+<label class="mode-choice"><input type="radio" name="mode" value="challenge" checked><span class="mode-copy"><strong>Vượt ải</strong><small>Sai thì làm lại từ câu đầu của Part.</small></span></label>
+<label class="mode-choice"><input type="radio" name="mode" value="continue"><span class="mode-copy"><strong>Luyện tiếp</strong><small>Sai thì xem đáp án rồi qua câu tiếp.</small></span></label>
+</div></fieldset>
 <div class="section-title"><h2>Chọn Part để bắt đầu</h2><p>Tiến độ được lưu trên trình duyệt này</p></div>
 <section class="parts" id="part-picker" aria-label="Ba phần luyện tập">
-<a class="part-card" href="part5.html" data-key="toeic100_vuotai_part5_v1" data-total="40"><div class="card-top"><span class="part-icon" aria-hidden="true">05</span><span class="count-pill">40 CÂU</span></div><h3>Part 5</h3><div class="part-sub">Điền từ vào câu</div><p class="part-desc">Chọn từ vựng, từ loại và cấu trúc phù hợp để hoàn thành từng câu.</p><div class="meta"><span>Câu 101–140</span><span>Trang 282–285</span></div><div class="card-progress">Kỷ lục lượt này: <b class="best">0/40</b></div><span class="start">Bắt đầu luyện <span aria-hidden="true">→</span></span></a>
-<a class="part-card" href="part6.html" data-key="toeic100_vuotai_part6_v1" data-total="12"><div class="card-top"><span class="part-icon" aria-hidden="true">06</span><span class="count-pill">12 CÂU</span></div><h3>Part 6</h3><div class="part-sub">Điền từ vào đoạn văn</div><p class="part-desc">Đọc đoạn văn và chọn đáp án đúng dựa trên ngữ pháp cùng ngữ cảnh.</p><div class="meta"><span>Câu 141–152</span><span>Trang 286–289</span></div><div class="card-progress">Kỷ lục lượt này: <b class="best">0/12</b></div><span class="start">Bắt đầu luyện <span aria-hidden="true">→</span></span></a>
-<a class="part-card" href="part7.html" data-key="toeic100_vuotai_part7_v1" data-total="48"><div class="card-top"><span class="part-icon" aria-hidden="true">07</span><span class="count-pill">48 CÂU</span></div><h3>Part 7</h3><div class="part-sub">Đọc hiểu</div><p class="part-desc">Luyện đọc thông báo, email và các bài đọc để tìm thông tin chính xác.</p><div class="meta"><span>Câu 153–200</span><span>Trang 290–305</span></div><div class="card-progress">Kỷ lục lượt này: <b class="best">0/48</b></div><span class="start">Bắt đầu luyện <span aria-hidden="true">→</span></span></a>
+<a class="part-card" href="part5.html" data-key="toeic100_vuotai_part5_v1" data-total="40"><div class="card-top"><span class="part-icon" aria-hidden="true">05</span><span class="count-pill">40 CÂU</span></div><h3>Part 5</h3><div class="part-sub">Điền từ vào câu</div><p class="part-desc">Chọn từ vựng, từ loại và cấu trúc phù hợp để hoàn thành từng câu.</p><div class="meta"><span>Câu 101–140</span><span>Trang 282–285</span></div><div class="card-progress"><span class="progress-label">Kỷ lục lượt này:</span> <b class="best">0/40</b></div><span class="start">Bắt đầu luyện <span aria-hidden="true">→</span></span></a>
+<a class="part-card" href="part6.html" data-key="toeic100_vuotai_part6_v1" data-total="12"><div class="card-top"><span class="part-icon" aria-hidden="true">06</span><span class="count-pill">12 CÂU</span></div><h3>Part 6</h3><div class="part-sub">Điền từ vào đoạn văn</div><p class="part-desc">Đọc đoạn văn và chọn đáp án đúng dựa trên ngữ pháp cùng ngữ cảnh.</p><div class="meta"><span>Câu 141–152</span><span>Trang 286–289</span></div><div class="card-progress"><span class="progress-label">Kỷ lục lượt này:</span> <b class="best">0/12</b></div><span class="start">Bắt đầu luyện <span aria-hidden="true">→</span></span></a>
+<a class="part-card" href="part7.html" data-key="toeic100_vuotai_part7_v1" data-total="48"><div class="card-top"><span class="part-icon" aria-hidden="true">07</span><span class="count-pill">48 CÂU</span></div><h3>Part 7</h3><div class="part-sub">Đọc hiểu</div><p class="part-desc">Luyện đọc thông báo, email và các bài đọc để tìm thông tin chính xác.</p><div class="meta"><span>Câu 153–200</span><span>Trang 290–305</span></div><div class="card-progress"><span class="progress-label">Kỷ lục lượt này:</span> <b class="best">0/48</b></div><span class="start">Bắt đầu luyện <span aria-hidden="true">→</span></span></a>
 </section>
 <section class="replay-panel" id="replay-panel" aria-labelledby="replay-title" hidden>
 <div><strong id="replay-title">Đã phá đảo cả 3 Part!</strong><small>Chơi lại 100 câu từ đầu trong một lượt mới.</small></div>
 <button type="button" class="replay-button" id="replay-all">↻ Làm lại cả 3 Part</button>
 </section>
 <p class="replay-message" id="replay-message" role="status"></p>
-<section class="rules"><div class="rule-card"><h3>Cách luyện</h3><div class="rule-list"><div class="rule"><span class="rule-icon">1</span><span><strong>Mỗi lượt một câu:</strong> không bị rối bởi những câu phía dưới.</span></div><div class="rule"><span class="rule-icon">✓</span><span><strong>Chọn đúng:</strong> tự động chuyển sang câu tiếp theo.</span></div><div class="rule"><span class="rule-icon">↻</span><span><strong>Chọn sai:</strong> xem đáp án đúng rồi làm lại từ câu đầu của Part đó.</span></div><div class="rule"><span class="rule-icon">▣</span><span><strong>Lưu tiến độ:</strong> kỷ lục được lưu trên trình duyệt đang sử dụng.</span></div></div></div><div class="rule-card"><h3>Lưu tiến độ</h3><p class="tip">Mỗi Part có bộ đếm và kỷ lục riêng. Khi chuyển sang Part khác, tiến độ của Part đang học vẫn được giữ. Trên điện thoại, nên mở trang bằng Safari hoặc Chrome để các nút tương tác hoạt động đầy đủ.</p></div></section>
+<section class="rules"><div class="rule-card"><h3>Cách luyện</h3><div class="rule-list"><div class="rule"><span class="rule-icon">1</span><span><strong>Mỗi lượt một câu:</strong> không bị rối bởi những câu phía dưới.</span></div><div class="rule"><span class="rule-icon">✓</span><span><strong>Chọn đúng:</strong> tự động chuyển sang câu tiếp theo.</span></div><div class="rule"><span class="rule-icon">↻</span><span><strong>Chọn sai:</strong> <span id="wrong-rule">xem đáp án đúng rồi làm lại từ câu đầu của Part đó.</span></span></div><div class="rule"><span class="rule-icon">▣</span><span><strong>Lưu tiến độ:</strong> kỷ lục được lưu trên trình duyệt đang sử dụng.</span></div></div></div><div class="rule-card"><h3>Lưu tiến độ</h3><p class="tip">Mỗi chế độ và mỗi Part có tiến độ riêng. Khi chuyển sang Part khác, tiến độ của Part đang học vẫn được giữ. Trên điện thoại, nên mở trang bằng Safari hoặc Chrome để các nút tương tác hoạt động đầy đủ.</p></div></section>
 <footer class="footer">Luyện Reading · <b>Design by Phan Huy x ChatGPT</b></footer>
 </main>
 <script src="progress.js"></script>
@@ -57,24 +64,43 @@ main{max-width:980px;margin:auto;padding:28px 22px 50px}.hero{position:relative;
   const message = document.getElementById('replay-message');
 
   function render() {
-    const round = progress.currentRound();
+    const mode = progress.currentMode();
+    const continuing = mode === 'continue';
+    const round = progress.currentRound(mode);
+    document.querySelector('input[name="mode"][value="' + mode + '"]').checked = true;
+    document.getElementById('wrong-rule').textContent = continuing
+      ? 'xem đáp án đúng rồi bấm Câu tiếp để tiếp tục.'
+      : 'xem đáp án đúng rồi làm lại từ câu đầu của Part đó.';
+    document.getElementById('replay-title').textContent = continuing ? 'Đã hoàn thành cả 3 Part!' : 'Đã phá đảo cả 3 Part!';
+    document.querySelector('.site-brand').href = progress.modeUrl('index.html', mode);
     let completed = 0;
     for (const card of cards) {
       const total = Number(card.dataset.total);
-      const state = progress.readPart(card.dataset.key, total, round);
+      const state = progress.readPart(card.dataset.key, total, round, mode);
+      card.href = progress.modeUrl(card.getAttribute('href').split('?')[0], mode);
+      card.querySelector('.progress-label').textContent = continuing ? 'Đã làm nhiều nhất:' : 'Kỷ lục lượt này:';
       card.classList.toggle('is-complete', state.done);
       card.querySelector('.best').textContent = state.best + '/' + total;
-      card.querySelector('.count-pill').textContent = state.done ? '✓ ĐÃ PHÁ ĐẢO' : total + ' CÂU';
+      card.querySelector('.count-pill').textContent = state.done ? (continuing ? '✓ HOÀN THÀNH' : '✓ ĐÃ PHÁ ĐẢO') : total + ' CÂU';
       card.querySelector('.start').firstChild.nodeValue = state.atVictory ? 'Xem kết quả ' : state.done ? 'Luyện lại ' : 'Bắt đầu luyện ';
       if (state.done) completed++;
     }
     panel.hidden = completed !== cards.length;
   }
 
+  document.querySelector('.mode-picker').addEventListener('change', function (event) {
+    const url = new URL(location.href);
+    if (event.target.value === 'continue') url.searchParams.set('mode', 'continue');
+    else url.searchParams.delete('mode');
+    history.replaceState(null, '', url);
+    message.textContent = '';
+    render();
+  });
+
   document.getElementById('replay-all').addEventListener('click', function () {
-    if (panel.hidden || !window.confirm('Bắt đầu lượt mới? Cả 3 Part sẽ trở về câu đầu và bỏ dấu hoàn thành của lượt hiện tại.')) return;
+    if (panel.hidden || !window.confirm('Bắt đầu lượt mới? Cả 3 Part trong chế độ này sẽ trở về câu đầu và bỏ dấu hoàn thành của lượt hiện tại.')) return;
     try {
-      progress.beginRound();
+      progress.beginRound(progress.currentMode());
       render();
       message.textContent = 'Đã bắt đầu lượt mới. Chọn Part bất kỳ để làm lại từ câu đầu.';
       cards[0].focus();
